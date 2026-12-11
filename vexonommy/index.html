@@ -26,7 +26,7 @@ html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
 html[data-lang="pt"] .en,html[data-lang="en"] .pt{display:none!important}
 a{color:inherit}
-img{max-width:100%;display:block}
+img{max-width:100%;height:auto;display:block}
 .wrap{width:min(1120px,100% - 40px);margin:0 auto}
 
 /* topo */
@@ -103,7 +103,9 @@ h3{font-size:20px;letter-spacing:-.02em;margin:0 0 8px}
 
 /* telas */
 .screens{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:56px}
-@media(max-width:860px){.screens{grid-template-columns:1fr 1fr}}
+.screens.tres{grid-template-columns:repeat(3,1fr)}
+@media(max-width:860px){.screens,.screens.tres{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.screens,.screens.tres{grid-template-columns:1fr}}
 .sc{background:var(--surface);border-radius:24px;padding:14px}
 .sc img{border-radius:18px;background:#050507}
 .sc figcaption{font-size:14px;padding:12px 4px 2px}
@@ -240,7 +242,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
         <div class="card"><h3 class="pt">Temas sem retrabalho</h3><h3 class="en">Themes without rework</h3><p class="pt">Trocar de tema (Neon ou Violeta) é trocar as variáveis. Nenhuma classe muda nas telas.</p><p class="en">Switching themes (Neon or Violet) just swaps variables. No screen class changes.</p></div>
         <div class="card"><h3 class="pt">Componentes base</h3><h3 class="en">Base components</h3><p class="pt">Texto com pesos da Inter, chips, cards de 28px, hero de 36px, linhas de lançamento, selo e mini cartão por banco, gráficos 3D em SVG.</p><p class="en">Inter-weighted text, chips, 28px cards, 36px hero, transaction rows, per-bank badge and mini card, 3D charts in SVG.</p></div>
       </div>
-      <div class="screens" style="grid-template-columns:repeat(3,1fr)">
+      <div class="screens tres">
         <figure class="sc" style="margin:0"><img src="img/inicio-cartoes.webp" alt="Vitrine de cartões com a cor de cada banco" width="780" height="1688" loading="lazy"><figcaption><b class="pt">Cor do banco, não o logo</b><b class="en">Bank color, not logo</b><span class="pt">Cada cartão ganha a cor do emissor e um selo; a pessoa pode enviar a imagem do próprio cartão.</span><span class="en">Each card takes the issuer's color and a badge; users can upload their own card image.</span></figcaption></figure>
         <figure class="sc" style="margin:0"><img src="img/graficos-barras.webp" alt="Barras 3D comparando os gastos das duas pessoas" width="780" height="1688" loading="lazy"><figcaption><b class="pt">Gráficos 3D leves</b><b class="en">Lightweight 3D charts</b><span class="pt">Desenhados em SVG, iguais no iOS, no Android e na web, com animação de entrada.</span><span class="en">Drawn in SVG, identical on iOS, Android and web, with an entry animation.</span></figcaption></figure>
         <figure class="sc" style="margin:0"><img src="img/reserva.webp" alt="Reserva de emergência com meta e meses cobertos" width="780" height="1688" loading="lazy"><figcaption><b class="pt">Números que dizem algo</b><b class="en">Numbers that mean something</b><span class="pt">A reserva mostra quantos meses de gastos ela cobre, não só o saldo.</span><span class="en">The fund shows how many months of spending it covers, not just a balance.</span></figcaption></figure>
