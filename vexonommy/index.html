@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="pt-BR" data-lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>vexonommy · Case · João Arthur Vasconcellos</title>
+<meta name="description" content="Case vexonommy: app de finanças a dois, do problema à marca, ao design system e ao produto em produção. Por João Arthur Vasconcellos, Product Designer.">
+<meta property="og:title" content="vexonommy · Case de produto">
+<meta property="og:description" content="App de finanças a dois: marca, design system, UX e produto em produção.">
+<meta property="og:image" content="img/inicio.webp">
+<link rel="icon" href="img/icone.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@300..800&display=swap">
+<style>
+:root{
+  --bg:#FFFFFF;--surface:#F6F6F4;--ink:#0F0F10;--muted:#6A6A68;--line:#E8E8E6;--accent:#0A0A0A;--on-accent:#FFFFFF;
+  --font:"Google Sans Flex","Google Sans","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --roxo:#B57BFF;--rosa:#E062B8;--laranja:#FF9A4D;--neon:linear-gradient(90deg,var(--roxo),var(--rosa),var(--laranja));
+  --radius:16px;--track:-.045em;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F0F10;--surface:#18181A;--ink:#F2F2F0;--muted:#A3A3A0;--line:rgba(255,255,255,.12);--accent:#F2F2F0;--on-accent:#0F0F10}}
+:root[data-theme="dark"]{--bg:#0F0F10;--surface:#18181A;--ink:#F2F2F0;--muted:#A3A3A0;--line:rgba(255,255,255,.12);--accent:#F2F2F0;--on-accent:#0F0F10}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+html[data-lang="pt"] .en,html[data-lang="en"] .pt{display:none!important}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{width:min(1120px,100% - 40px);margin:0 auto}
+
+/* topo */
+.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:12px;height:64px}
+.back{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;font-size:15px}
+.back svg{width:18px;height:18px}
+.sp{flex:1}
+.tg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px}
+.tg button{font:inherit;font-size:13px;font-weight:600;border:0;background:transparent;color:var(--muted);padding:6px 12px;border-radius:999px;cursor:pointer}
+.tg button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
+.ib{width:38px;height:38px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.ib svg{width:18px;height:18px}
+
+/* hero */
+.hero{padding:96px 0 72px}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600;color:var(--muted)}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--neon)}
+h1{font-size:clamp(44px,8vw,96px);line-height:.98;letter-spacing:var(--track);font-weight:700;margin:24px 0 0}
+h1 em{display:block;font-style:normal;color:var(--muted);font-weight:500}
+.lead{font-size:clamp(19px,2.2vw,23px);line-height:1.5;color:var(--muted);max-width:760px;margin:32px 0 0}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 22px;border-radius:999px;font-weight:600;text-decoration:none;font-size:15px}
+.btn.p{background:var(--accent);color:var(--on-accent)}
+.btn.s{border:1px solid var(--line)}
+.btn svg{width:16px;height:16px}
+
+/* vitrine escura */
+.show{background:#050507;color:#F2F2F0;border-radius:28px;overflow:hidden;position:relative;padding:56px 24px 0}
+.show::before{content:"";position:absolute;inset:-30% -10% auto;height:80%;background:radial-gradient(closest-side,rgba(181,123,255,.35),transparent),radial-gradient(closest-side at 70% 60%,rgba(255,154,77,.22),transparent);pointer-events:none}
+.phones{position:relative;display:flex;justify-content:center;gap:clamp(12px,3vw,32px);align-items:flex-end}
+.ph{width:clamp(150px,24vw,280px);border-radius:34px;padding:8px;background:#1a1a1e;box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.08)}
+.ph img{border-radius:27px}
+.ph.mid{transform:translateY(-36px)}
+.phones .ph:not(.mid){margin-bottom:-60px}
+
+/* specs */
+.spec{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:96px 0 0}
+.spec div{padding:24px 20px 24px 0}
+.spec dt{font-size:13px;color:var(--muted);font-weight:500}
+.spec dd{margin:6px 0 0;font-weight:600}
+@media(max-width:760px){.spec{grid-template-columns:1fr 1fr}.spec div{padding:18px 12px 18px 0}}
+
+/* seções */
+section{padding:128px 0}
+section+section{border-top:1px solid var(--line)}
+.n{font-size:13px;font-weight:600;color:var(--muted);letter-spacing:.04em}
+h2{font-size:clamp(32px,4.6vw,56px);line-height:1.05;letter-spacing:var(--track);margin:12px 0 0;font-weight:700}
+h3{font-size:20px;letter-spacing:-.02em;margin:0 0 8px}
+.cols{display:grid;grid-template-columns:5fr 7fr;gap:64px;margin-top:48px}
+.cols p{margin:0 0 18px}
+.muted{color:var(--muted)}
+@media(max-width:860px){.cols{grid-template-columns:1fr;gap:28px}section{padding:88px 0}}
+.list{list-style:none;padding:0;margin:0;display:grid;gap:0}
+.list li{padding:20px 0;border-top:1px solid var(--line)}
+.list li:last-child{border-bottom:1px solid var(--line)}
+.list b{display:block;margin-bottom:4px}
+
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:48px}
+@media(max-width:860px){.grid3,.grid2{grid-template-columns:1fr}}
+.card{background:var(--surface);border-radius:var(--radius);padding:28px}
+.card p{margin:0;color:var(--muted)}
+
+/* marca */
+.brand{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:48px}
+@media(max-width:860px){.brand{grid-template-columns:1fr}}
+.dark{background:#050507;color:#F2F2F0;border-radius:var(--radius);padding:32px;display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:360px}
+.dark .word{font-size:44px;font-weight:700;letter-spacing:-.04em;margin-top:8px}
+.sw{display:flex;gap:10px;margin-top:20px}
+.sw span{width:44px;height:44px;border-radius:12px}
+.cap{font-size:13px;color:var(--muted);margin-top:12px}
+.dark .cap{color:#9a96ad}
+
+/* telas */
+.screens{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:56px}
+@media(max-width:860px){.screens{grid-template-columns:1fr 1fr}}
+.sc{background:var(--surface);border-radius:24px;padding:14px}
+.sc img{border-radius:18px;background:#050507}
+.sc figcaption{font-size:14px;padding:12px 4px 2px}
+.sc figcaption b{display:block}
+.sc figcaption span{color:var(--muted);font-size:13px}
+
+/* jornada */
+.steps{counter-reset:s;list-style:none;padding:0;margin:48px 0 0;display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.steps li{background:var(--surface);border-radius:var(--radius);padding:22px;position:relative}
+.steps li::before{counter-increment:s;content:"0" counter(s);font-size:13px;font-weight:600;color:var(--muted);display:block;margin-bottom:14px}
+.steps b{display:block;margin-bottom:6px;font-size:16px}
+.steps span{color:var(--muted);font-size:14px;line-height:1.5}
+@media(max-width:960px){.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.steps{grid-template-columns:1fr}}
+
+/* stack */
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.tags span{border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600}
+
+/* números */
+.kpis{list-style:none;padding:0;margin:48px 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.kpis li{border-top:2px solid var(--ink);padding-top:20px}
+.kpis b{display:block;font-size:clamp(40px,5vw,64px);letter-spacing:var(--track);line-height:1}
+.kpis span{display:block;color:var(--muted);margin-top:10px;font-size:15px}
+@media(max-width:860px){.kpis{grid-template-columns:1fr 1fr}}
+
+.fim{padding:120px 0 96px;text-align:center}
+.fim h2{max-width:820px;margin:0 auto}
+.fim .cta{justify-content:center}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.grad{background:var(--neon);-webkit-background-clip:text;background-clip:text;color:transparent}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="back" href="../">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+      <span class="pt">Portfólio</span><span class="en">Portfolio</span>
+    </a>
+    <span class="sp"></span>
+    <div class="tg" role="group" aria-label="Idioma / Language">
+      <button type="button" data-set-lang="pt" aria-pressed="true">PT</button>
+      <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+    </div>
+    <button class="ib" type="button" id="tema" aria-label="Alternar tema / Toggle theme">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <span class="pill"><i></i><span class="pt">Projeto autoral · 2026</span><span class="en">Personal project · 2026</span></span>
+    <h1>vexonommy<em class="pt">Finanças a dois, num só lugar.</em><em class="en">Money for two, in one place.</em></h1>
+    <p class="lead pt">Um app para casais organizarem cartões, contas fixas, reserva de emergência e "quem gastou o quê". Conduzi o projeto de ponta a ponta: problema, marca, design system, UX e um produto funcionando em produção no iPhone e no Android.</p>
+    <p class="lead en">An app for couples to keep cards, fixed bills, an emergency fund and "who spent what" in one place. I led it end to end: problem, brand, design system, UX and a working product in production on iPhone and Android.</p>
+    <div class="cta">
+      <a class="btn p" href="https://vexonommy.vercel.app" target="_blank" rel="noopener"><span class="pt">Abrir o app</span><span class="en">Open the app</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+      <a class="btn s" href="#jornada"><span class="pt">Ver a jornada</span><span class="en">See the journey</span></a>
+    </div>
+
+    <div class="show" style="margin-top:72px">
+      <div class="phones">
+        <div class="ph"><img src="img/login.webp" alt="Tela de login do vexonommy com o mascote" width="780" height="1688" loading="eager"></div>
+        <div class="ph mid"><img src="img/inicio.webp" alt="Início com o gasto total do mês e a divisão entre as duas pessoas" width="780" height="1688" loading="eager"></div>
+        <div class="ph"><img src="img/graficos.webp" alt="Gráfico 3D de gastos por finalidade" width="780" height="1688" loading="eager"></div>
+      </div>
+    </div>
+
+    <dl class="spec">
+      <div><dt class="pt">Segmento</dt><dt class="en">Segment</dt><dd class="pt">Finanças pessoais</dd><dd class="en">Personal finance</dd></div>
+      <div><dt class="pt">Papel</dt><dt class="en">Role</dt><dd class="pt">Product Designer · marca, UX/UI e produto</dd><dd class="en">Product Designer · brand, UX/UI and product</dd></div>
+      <div><dt class="pt">Dispositivos</dt><dt class="en">Platforms</dt><dd class="pt">iOS, Android e web (PWA)</dd><dd class="en">iOS, Android and web (PWA)</dd></div>
+      <div><dt class="pt">Entrega</dt><dt class="en">Delivery</dt><dd class="pt">App funcionando em produção</dd><dd class="en">Working app in production</dd></div>
+    </dl>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <span class="n">01 · <span class="pt">DESAFIO</span><span class="en">CHALLENGE</span></span>
+      <h2 class="pt">Cada um com seu cartão, ninguém com a visão do todo.</h2>
+      <h2 class="en">Separate cards, no one sees the whole picture.</h2>
+      <div class="cols">
+        <div>
+          <p class="muted pt">Em casa, as finanças estavam espalhadas: uma fatura no Nubank, outra no PicPay, aluguel e luz no débito, financiamento do carro e uma reserva que ninguém sabia ao certo quanto tinha.</p>
+          <p class="muted en">At home, money was scattered: one bill on Nubank, another on PicPay, rent and power on debit, a car loan, and an emergency fund nobody could size up.</p>
+        </div>
+        <ul class="list">
+          <li><b class="pt">Muitos lugares, nenhum resumo</b><b class="en">Many places, no summary</b><span class="muted pt">Faturas de bancos diferentes, cada uma num app e num formato.</span><span class="muted en">Bills from different banks, each in its own app and format.</span></li>
+          <li><b class="pt">Quem gastou o quê</b><b class="en">Who spent what</b><span class="muted pt">Dividir meio a meio exigia planilha e conversa no fim do mês.</span><span class="muted en">Splitting 50/50 meant a spreadsheet and a talk every month.</span></li>
+          <li><b class="pt">Precisava ser simples</b><b class="en">It had to be simple</b><span class="muted pt">Duas pessoas, pouco tempo: entrar com o Google, mandar a fatura e entender para onde foi o dinheiro.</span><span class="muted en">Two people, little time: sign in with Google, drop the bill, see where the money went.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <span class="n">02 · <span class="pt">IDENTIDADE</span><span class="en">IDENTITY</span></span>
+      <h2 class="pt">Um gato que fica de olho na moeda.</h2>
+      <h2 class="en">A cat that keeps an eye on the coin.</h2>
+      <div class="cols">
+        <p class="muted pt">Finanças costumam ser frias e burocráticas. O mascote traz leveza para um assunto pesado: o gato curioso olhando a moeda é "cuidar do dinheiro" sem sermão. O traço neon em degradê roxo → rosa → laranja vira a assinatura do app, do ícone aos gráficos.</p>
+        <p class="muted en">Finance is usually cold and bureaucratic. The mascot lightens a heavy subject: a curious cat watching a coin means "minding your money" without a lecture. The purple → pink → orange neon line becomes the app's signature, from icon to charts.</p>
+        <div></div>
+      </div>
+      <div class="brand">
+        <div class="dark">
+          <img src="img/logo.webp" alt="Mascote do vexonommy: gato em traço neon olhando uma moeda" width="260" height="260" loading="lazy" style="width:260px">
+          <div class="word">vexonommy</div>
+          <div class="sw" aria-hidden="true"><span style="background:#B57BFF"></span><span style="background:#E062B8"></span><span style="background:#FF9A4D"></span><span style="background:#131219;border:1px solid #2a2834"></span></div>
+          <div class="cap">#B57BFF · #E062B8 · #FF9A4D · #131219</div>
+        </div>
+        <figure class="dark" style="margin:0;padding:24px">
+          <img src="img/icones.webp" alt="Ícone do app no iPhone e no Android, em formato redondo e quadrado" width="900" height="330" loading="lazy">
+          <figcaption class="cap pt">Ícone pensado para cada plataforma: no Android a arte fica na área segura para não ser cortada pela máscara redonda ou quadrada.</figcaption>
+          <figcaption class="cap en">Icon tuned per platform: on Android the art sits in the safe zone so round or squircle masks never crop it.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <span class="n">03 · DESIGN SYSTEM</span>
+      <h2 class="pt">Tokens primeiro, telas depois.</h2>
+      <h2 class="en">Tokens first, screens second.</h2>
+      <div class="grid3">
+        <div class="card"><h3 class="pt">Tokens semânticos</h3><h3 class="en">Semantic tokens</h3><p class="pt">bg, surface, primary, ink, muted, income e expense, além de uma cor para cada pessoa do espaço. Tudo em variáveis, consumidas pelo Tailwind (NativeWind).</p><p class="en">bg, surface, primary, ink, muted, income and expense, plus one color per person in the space. All as variables, consumed by Tailwind (NativeWind).</p></div>
+        <div class="card"><h3 class="pt">Temas sem retrabalho</h3><h3 class="en">Themes without rework</h3><p class="pt">Trocar de tema (Neon ou Violeta) é trocar as variáveis. Nenhuma classe muda nas telas.</p><p class="en">Switching themes (Neon or Violet) just swaps variables. No screen class changes.</p></div>
+        <div class="card"><h3 class="pt">Componentes base</h3><h3 class="en">Base components</h3><p class="pt">Texto com pesos da Inter, chips, cards de 28px, hero de 36px, linhas de lançamento, selo e mini cartão por banco, gráficos 3D em SVG.</p><p class="en">Inter-weighted text, chips, 28px cards, 36px hero, transaction rows, per-bank badge and mini card, 3D charts in SVG.</p></div>
+      </div>
+      <div class="screens" style="grid-template-columns:repeat(3,1fr)">
+        <figure class="sc" style="margin:0"><img src="img/inicio-cartoes.webp" alt="Vitrine de cartões com a cor de cada banco" width="780" height="1688" loading="lazy"><figcaption><b class="pt">Cor do banco, não o logo</b><b class="en">Bank color, not logo</b><span class="pt">Cada cartão ganha a cor do emissor e um selo; a pessoa pode enviar a imagem do próprio cartão.</span><span class="en">Each card takes the issuer's color and a badge; users can upload their own card image.</span></figcaption></figure>
+        <figure class="sc" style="margin:0"><img src="img/graficos-barras.webp" alt="Barras 3D comparando os gastos das duas pessoas" width="780" height="1688" loading="lazy"><figcaption><b class="pt">Gráficos 3D leves</b><b class="en">Lightweight 3D charts</b><span class="pt">Desenhados em SVG, iguais no iOS, no Android e na web, com animação de entrada.</span><span class="en">Drawn in SVG, identical on iOS, Android and web, with an entry animation.</span></figcaption></figure>
+        <figure class="sc" style="margin:0"><img src="img/reserva.webp" alt="Reserva de emergência com meta e meses cobertos" width="780" height="1688" loading="lazy"><figcaption><b class="pt">Números que dizem algo</b><b class="en">Numbers that mean something</b><span class="pt">A reserva mostra quantos meses de gastos ela cobre, não só o saldo.</span><span class="en">The fund shows how many months of spending it covers, not just a balance.</span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="jornada">
+    <div class="wrap">
+      <span class="n">04 · <span class="pt">JORNADA</span><span class="en">JOURNEY</span></span>
+      <h2 class="pt">Do login à fatura organizada em poucos toques.</h2>
+      <h2 class="en">From sign-in to an organized bill in a few taps.</h2>
+      <ol class="steps">
+        <li><b class="pt">Entrar com Google</b><b class="en">Sign in with Google</b><span class="pt">Sem senha nova. O nome vem da conta.</span><span class="en">No new password. Name comes from the account.</span></li>
+        <li><b class="pt">Criar o espaço</b><b class="en">Create a space</b><span class="pt">Cada pessoa pode criar o próprio espaço, separado dos outros.</span><span class="en">Anyone can create their own space, isolated from others.</span></li>
+        <li><b class="pt">Convidar por link</b><b class="en">Invite by link</b><span class="pt">O link já traz o código preenchido: a outra pessoa só entra.</span><span class="en">The link carries the code prefilled: the partner just joins.</span></li>
+        <li><b class="pt">Importar a fatura</b><b class="en">Import the bill</b><span class="pt">OFX ou CSV lidos na hora; banco e final do cartão reconhecidos.</span><span class="en">OFX or CSV parsed instantly; bank and card digits detected.</span></li>
+        <li><b class="pt">Revisar e entender</b><b class="en">Review and understand</b><span class="pt">Revisão antes de salvar, depois visão por cartão, pessoa e finalidade.</span><span class="en">Review before saving, then views by card, person and purpose.</span></li>
+      </ol>
+      <div class="screens">
+        <figure class="sc" style="margin:0"><img src="img/importar.webp" alt="Importação com o banco reconhecido em cada arquivo" width="780" height="1688" loading="lazy"><figcaption><b class="pt">Um cartão por arquivo</b><b class="en">One card per file</b><span class="pt">PicPay e Nubank reconhecidos pelo arquivo, sem escolher nada.</span><span class="en">PicPay and Nubank detected from the file, no picking needed.</span></figcaption></figure>
+        <figure class="sc" style="margin:0"><img src="img/revisar.webp" alt="Revisão dos lançamentos com finalidade sugerida" width="780" height="1688" loading="lazy"><figcaption><b class="pt">Revisar antes de salvar</b><b class="en">Review before saving</b><span class="pt">Finalidade sugerida, repetidos desmarcados, pagamentos e estornos fora.</span><span class="en">Suggested purpose, duplicates unchecked, payments and refunds left out.</span></figcaption></figure>
+        <figure class="sc" style="margin:0"><img src="img/cartao-detalhe.webp" alt="Detalhe de um cartão com gastos por finalidade" width="780" height="1688" loading="lazy"><figcaption><b class="pt">Ver por cartão</b><b class="en">View by card</b><span class="pt">Tocar num cartão mostra para onde foi o dinheiro nele.</span><span class="en">Tapping a card shows where its money went.</span></figcaption></figure>
+        <figure class="sc" style="margin:0"><img src="img/inicio.webp" alt="Início com acerto meio a meio" width="780" height="1688" loading="lazy"><figcaption><b class="pt">Acerto meio a meio</b><b class="en">50/50 settle-up</b><span class="pt">O app diz quem repassa quanto para quem, sem planilha.</span><span class="en">The app says who owes whom, no spreadsheet.</span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <span class="n">05 · <span class="pt">PRODUTO E TECNOLOGIA</span><span class="en">PRODUCT &amp; TECH</span></span>
+      <h2 class="pt">Um código para iPhone, Android e web.</h2>
+      <h2 class="en">One codebase for iPhone, Android and web.</h2>
+      <div class="cols">
+        <div>
+          <p class="muted pt">Construí o produto com IA como parceira de desenvolvimento, mantendo as decisões de produto e design comigo. O objetivo era sair do protótipo e chegar a algo que a gente usa de verdade.</p>
+          <p class="muted en">I built the product with AI as a development partner, keeping product and design decisions in my hands. The goal was to go past a prototype into something we actually use.</p>
+          <div class="tags"><span>Expo · React Native</span><span>NativeWind · Tailwind</span><span>Supabase</span><span>Postgres + RLS</span><span>Realtime</span><span>Google OAuth</span><span>Vercel · PWA</span><span>Edge Functions</span></div>
+        </div>
+        <ul class="list">
+          <li><b class="pt">Dados de cada espaço isolados</b><b class="en">Each space's data isolated</b><span class="muted pt">Regras no banco garantem que um espaço nunca vê o de outro; o que um lança, o outro vê na hora.</span><span class="muted en">Database rules ensure a space never sees another; what one adds, the other sees instantly.</span></li>
+          <li><b class="pt">Leitura de faturas no aparelho</b><b class="en">On-device bill parsing</b><span class="muted pt">OFX e CSV de bancos brasileiros, com acentos em Latin-1, datas e valores em vários formatos, detecção do banco e sugestão de finalidade.</span><span class="muted en">OFX and CSV from Brazilian banks, Latin-1 accents, mixed date and number formats, bank detection and purpose suggestion.</span></li>
+          <li><b class="pt">Instalável sem loja</b><b class="en">Installable, no store</b><span class="muted pt">Web app com ícone e tela cheia no iPhone e no Android, respeitando áreas seguras de cada aparelho.</span><span class="muted en">Web app with icon and full screen on iPhone and Android, respecting each device's safe areas.</span></li>
+          <li><b class="pt">IA para prints e PDF</b><b class="en">AI for screenshots and PDF</b><span class="muted pt">Função preparada para ler prints e PDFs com visão computacional, juntando prints que se sobrepõem.</span><span class="muted en">Function ready to read screenshots and PDFs with vision, merging overlapping screenshots.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <span class="n">06 · <span class="pt">APRENDIZADOS</span><span class="en">LEARNINGS</span></span>
+      <h2 class="pt">Testar no celular de verdade muda o produto.</h2>
+      <h2 class="en">Testing on a real phone changes the product.</h2>
+      <div class="grid2">
+        <div class="card"><h3 class="pt">O onboarding travava</h3><h3 class="en">Onboarding got stuck</h3><p class="pt">No primeiro uso real, o espaço era criado mas não havia como chamar a outra pessoa. Virou convite por link, com o código já preenchido e um cartão em destaque no Início.</p><p class="en">On first real use, the space was created but there was no way to bring the partner in. It became an invite link with the code prefilled and a highlighted card on Home.</p></div>
+        <div class="card"><h3 class="pt">Dado de exemplo é perigoso</h3><h3 class="en">Sample data is dangerous</h3><p class="pt">Uma leitura simulada chegou a gravar lançamentos falsos. Regra que ficou: fora da demonstração, o app nunca inventa número; ele avisa o que ainda não sabe fazer.</p><p class="en">A simulated reader once saved fake entries. The rule that stuck: outside demo mode the app never invents numbers; it says what it can't do yet.</p></div>
+        <div class="card"><h3 class="pt">Detalhes de plataforma</h3><h3 class="en">Platform details</h3><p class="pt">Barra inferior cortada no Safari, ícone estourado no iOS, máscaras do Android: cada um pediu um ajuste específico de área segura, altura e arte.</p><p class="en">Cropped tab bar in Safari, blown-out icon on iOS, Android masks: each needed a specific fix to safe areas, height or artwork.</p></div>
+        <div class="card"><h3 class="pt">Confiança vem da revisão</h3><h3 class="en">Trust comes from review</h3><p class="pt">Importar sem mostrar nada assusta. A etapa de revisão, com repetidos já desmarcados, deixou a importação rápida e segura.</p><p class="en">Importing blindly feels risky. A review step with duplicates pre-unchecked made importing fast and safe.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <span class="n">07 · <span class="pt">RESULTADOS</span><span class="en">RESULTS</span></span>
+      <h2 class="pt">Do zero ao app em uso em dias.</h2>
+      <h2 class="en">From zero to an app in use within days.</h2>
+      <ul class="kpis">
+        <li><b>3</b><span class="pt">plataformas com um só código: iOS, Android e web</span><span class="en">platforms from one codebase: iOS, Android and web</span></li>
+        <li><b>14</b><span class="pt">bancos reconhecidos nas faturas</span><span class="en">banks detected in bills</span></li>
+        <li><b>15</b><span class="pt">finalidades sugeridas automaticamente</span><span class="en">auto-suggested spending categories</span></li>
+        <li><b>2</b><span class="pt">pessoas usando o mesmo espaço em tempo real</span><span class="en">people sharing one space in real time</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="wrap fim">
+    <h2 class="pt">Quer ver funcionando? <span class="grad">Abra a demonstração.</span></h2>
+    <h2 class="en">Want to see it live? <span class="grad">Open the demo.</span></h2>
+    <div class="cta">
+      <a class="btn p" href="https://vexonommy.vercel.app" target="_blank" rel="noopener"><span class="pt">vexonommy.vercel.app</span><span class="en">vexonommy.vercel.app</span></a>
+      <a class="btn s" href="../"><span class="pt">Voltar ao portfólio</span><span class="en">Back to portfolio</span></a>
+    </div>
+    <p class="muted pt" style="font-size:14px;margin-top:20px">Na tela de entrada, toque em "ver demonstração" para explorar com dados de exemplo.</p>
+    <p class="muted en" style="font-size:14px;margin-top:20px">On the sign-in screen, tap "ver demonstração" to explore with sample data.</p>
+  </div>
+</main>
+
+<footer><div class="wrap"><span>João Arthur Vasconcellos · Product Designer</span><span>© 2026</span></div></footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  function guardar(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function ler(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+
+  function idioma(l) {
+    root.setAttribute("data-lang", l);
+    root.setAttribute("lang", l === "pt" ? "pt-BR" : "en");
+    document.querySelectorAll("[data-set-lang]").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-set-lang") === l));
+    });
+    document.title = l === "pt" ? "vexonommy · Case · João Arthur Vasconcellos" : "vexonommy · Case study · João Arthur Vasconcellos";
+  }
+  var inicial = new URLSearchParams(location.search).get("lang") || ler("vx-lang") || "pt";
+  idioma(inicial === "en" ? "en" : "pt");
+  document.querySelectorAll("[data-set-lang]").forEach(function (b) {
+    b.addEventListener("click", function () { var l = b.getAttribute("data-set-lang"); idioma(l); guardar("vx-lang", l); });
+  });
+
+  var t = ler("vx-theme");
+  if (t) root.setAttribute("data-theme", t);
+  document.getElementById("tema").addEventListener("click", function () {
+    var atual = root.getAttribute("data-theme") ||
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    var novo = atual === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", novo); guardar("vx-theme", novo);
+  });
+})();
+</script>
+</body>
+</html>
