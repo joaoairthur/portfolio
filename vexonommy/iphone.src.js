@@ -36,7 +36,7 @@ function drawGlow(){const [c,g]=canvas(128,256);g.filter="blur(14px)";g.fillStyl
 
 export async function mount(hero,opt={}){
   const base=new URL("./img/",import.meta.url).href,first=opt.tab||0;
-  const [img0,icon]=await Promise.all([load(base+SCREENS[first]+".webp"),load(base+"icone.webp"),document.fonts.load("600 34px "+FONT).catch(()=>{})]);
+  const [img0]=await Promise.all([load(base+SCREENS[first]+".webp"),document.fonts.load("600 34px "+FONT).catch(()=>{})]);
   const cat=hero.querySelector(".vx-cat"),deck=hero.querySelector(".vx-cards");
   const cv=document.createElement("canvas");cv.className="vx-3d";cv.setAttribute("aria-hidden","true");
   const rd=new WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:"high-performance"});
@@ -70,7 +70,7 @@ export async function mount(hero,opt={}){
   scr.position.z=PD/2+.9;ph.add(scr);
   const glass=new Mesh(face(PW-9,PH-9,PR-5),new MeshPhysicalMaterial({color:0,roughness:.06,metalness:0,envMapIntensity:.3,specularIntensity:.5,opacity:.3,transparent:true,blending:AdditiveBlending,depthWrite:false}));glass.position.z=PD/2+1.4;ph.add(glass);
 
-  /* costas: placa de vidro, platô das câmeras e o ícone do app */
+  /* costas: placa de vidro e platô das câmeras */
   const bk=new Group();bk.rotation.y=PI;bk.position.z=-PD/2;ph.add(bk);
   const pane=new Mesh(face(PW-44,PH-262,40),new MeshPhysicalMaterial({color:0xf58350,roughness:.5,metalness:.1,clearcoat:.5,clearcoatRoughness:.35}));pane.position.set(0,-101,.5);bk.add(pane);
   const plat=new Mesh(slab(PW-22,176,54,12,5),alu);plat.position.set(0,PH/2-101,5);bk.add(plat);
@@ -81,7 +81,6 @@ export async function mount(hero,opt={}){
   const fl=new Mesh(new CircleGeometry(12,32),new MeshStandardMaterial({color:0xfff3dc,emissive:0xfff0d0,emissiveIntensity:.35,roughness:.4}));fl.position.set(118,PH/2-61,11.6);bk.add(fl);
   const mic=new Mesh(new CircleGeometry(4,20),lens);mic.position.set(118,PH/2-101,11.6);bk.add(mic);
   const lid=new Mesh(new CircleGeometry(12,32),lens);lid.position.set(118,PH/2-141,11.6);bk.add(lid);
-  const ic=new Mesh(face(104,104,26),new MeshBasicMaterial({map:tex((()=>{const [c,g]=canvas(256,256);g.fillStyle="#5B33C9";g.fillRect(0,0,256,256);g.drawImage(icon,0,0,256,256);return c})())}));ic.position.set(0,-60,1.2);bk.add(ic);
 
   const glow=new Mesh(new PlaneGeometry(1,1),new MeshBasicMaterial({map:tex(drawGlow()),transparent:true,opacity:.55,depthWrite:false}));glow.renderOrder=-1;sc.add(glow);
 
