@@ -32,6 +32,8 @@ function drawCoin(){const [c,g]=canvas(512,512),l=g.createLinearGradient(0,0,512
   g.lineWidth=12;g.strokeStyle="rgba(255,243,201,.85)";g.beginPath();g.arc(256,256,200,0,7);g.stroke();
   g.lineWidth=5;g.strokeStyle="rgba(150,88,8,.5)";g.beginPath();g.arc(256,256,190,0,7);g.stroke();
   g.fillStyle="#A05E08";[[256,304,66,56],[172,220,30,38],[226,180,30,39],[286,180,30,39],[340,220,30,38]].forEach(([x,y,a,b])=>{g.beginPath();g.ellipse(x,y,a,b,0,0,7);g.fill()});return c}
+const APPLE="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701";
+function drawApple(){const [c,g]=canvas(512,512);g.scale(512/24,512/24);g.fillStyle="#c9501c";g.fill(new Path2D(APPLE));return c}
 function drawGlow(){const [c,g]=canvas(128,256);g.filter="blur(14px)";g.fillStyle="#12053a";g.beginPath();g.roundRect(30,30,68,196,16);g.fill();return c}
 
 export async function mount(hero,opt={}){
@@ -70,7 +72,7 @@ export async function mount(hero,opt={}){
   scr.position.z=PD/2+.9;ph.add(scr);
   const glass=new Mesh(face(PW-9,PH-9,PR-5),new MeshPhysicalMaterial({color:0,roughness:.06,metalness:0,envMapIntensity:.3,specularIntensity:.5,opacity:.3,transparent:true,blending:AdditiveBlending,depthWrite:false}));glass.position.z=PD/2+1.4;ph.add(glass);
 
-  /* costas: placa de vidro e platô das câmeras */
+  /* costas: placa de vidro e platô das câmeras e a maçã polida */
   const bk=new Group();bk.rotation.y=PI;bk.position.z=-PD/2;ph.add(bk);
   const pane=new Mesh(face(PW-44,PH-262,40),new MeshPhysicalMaterial({color:0xf58350,roughness:.5,metalness:.1,clearcoat:.5,clearcoatRoughness:.35}));pane.position.set(0,-101,.5);bk.add(pane);
   const plat=new Mesh(slab(PW-22,176,54,12,5),alu);plat.position.set(0,PH/2-101,5);bk.add(plat);
@@ -81,6 +83,8 @@ export async function mount(hero,opt={}){
   const fl=new Mesh(new CircleGeometry(12,32),new MeshStandardMaterial({color:0xfff3dc,emissive:0xfff0d0,emissiveIntensity:.35,roughness:.4}));fl.position.set(118,PH/2-61,11.6);bk.add(fl);
   const mic=new Mesh(new CircleGeometry(4,20),lens);mic.position.set(118,PH/2-101,11.6);bk.add(mic);
   const lid=new Mesh(new CircleGeometry(12,32),lens);lid.position.set(118,PH/2-141,11.6);bk.add(lid);
+
+  const apple=new Mesh(new PlaneGeometry(82,82),new MeshPhysicalMaterial({map:tex(drawApple()),transparent:true,metalness:.85,roughness:.2,clearcoat:1,depthWrite:false}));apple.position.set(0,-101,1.3);bk.add(apple);
 
   const glow=new Mesh(new PlaneGeometry(1,1),new MeshBasicMaterial({map:tex(drawGlow()),transparent:true,opacity:.55,depthWrite:false}));glow.renderOrder=-1;sc.add(glow);
 
