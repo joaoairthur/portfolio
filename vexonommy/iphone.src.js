@@ -20,7 +20,7 @@ function face(w,h,r){const g=new ShapeGeometry(rr(w,h,r),20),p=g.attributes.posi
   for(let i=0;i<p.count;i++)u.setXY(i,p.getX(i)/w+.5,p.getY(i)/h+.5);return g}
 function slab(w,h,r,d,b){const g=new ExtrudeGeometry(rr(w-b*2,h-b*2,r-b),{depth:d-b*2,bevelEnabled:true,bevelThickness:b,bevelSize:b,bevelSegments:6,curveSegments:24});g.translate(0,0,-d/2+b);return g}
 
-function drawScreen(img){const [c,g]=canvas(TW,TH);g.fillStyle="#F4F4F6";g.fillRect(0,0,TW,TH);g.drawImage(img,0,BAR,TW,1688);
+function drawScreen(img,k){const [c,g]=canvas(TW*k,TH*k);g.scale(k,k);g.fillStyle="#F4F4F6";g.fillRect(0,0,TW,TH);g.drawImage(img,0,BAR,TW,1688);
   g.fillStyle="#000";g.beginPath();g.roundRect(TW/2-118,26,236,68,34);g.fill();
   g.fillStyle="#111";g.font="600 34px "+FONT;g.textAlign="center";g.fillText("9:41",150,73);
   [8,14,20,26].forEach((h,i)=>{g.beginPath();g.roundRect(560+i*11,73-h,7,h,2.5);g.fill()});
@@ -38,6 +38,8 @@ function drawGlow(){const [c,g]=canvas(128,256);g.filter="blur(14px)";g.fillStyl
 
 export async function mount(hero,opt={}){
   const base=new URL("./img/",import.meta.url).href,first=opt.tab||0;
+  /* host: quem recebe o toque. No card da Home é o card inteiro, porque o link do case fica por cima do hero */
+  const host=opt.host||hero,res=opt.res||1;
   const [img0]=await Promise.all([load(base+SCREENS[first]+".webp"),document.fonts.load("600 34px "+FONT).catch(()=>{})]);
   const cat=hero.querySelector(".vx-cat"),deck=hero.querySelector(".vx-cards");
   const cv=document.createElement("canvas");cv.className="vx-3d";cv.setAttribute("aria-hidden","true");
@@ -58,7 +60,7 @@ export async function mount(hero,opt={}){
   const btn=(x,y,h)=>{const m=new Mesh(new CapsuleGeometry(4.5,h,6,14),alu);m.position.set(x,y,0);ph.add(m)};
   btn(-PW/2,238,22);btn(-PW/2,172,46);btn(-PW/2,100,46);btn(PW/2,140,78);
 
-  const texs=[];texs[first]=tex(drawScreen(img0));
+  const texs=[];texs[first]=tex(drawScreen(img0,res));
   const scr=new Mesh(face(SW,SH,SR),new ShaderMaterial({uniforms:{A:{value:texs[first]},B:{value:texs[first]},t:{value:0},d:{value:1}},
     vertexShader:"varying vec2 u;void main(){u=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}",
     fragmentShader:`uniform sampler2D A,B;uniform float t,d;varying vec2 u;
@@ -113,7 +115,7 @@ export async function mount(hero,opt={}){
     hop=cat.animate([{translate:"0 0",scale:"1 1"},{translate:"0 6px",scale:"1.05 .92",offset:.18},{translate:"0 "+u+"px",scale:".97 1.05",offset:.48},{translate:"0 0",scale:"1.04 .95",offset:.8},{translate:"0 0",scale:"1 1"}],{duration:big?720:480,easing:"ease-in-out"})}
 
   const uni=scr.material.uniforms;
-  async function want(i){if(!texs[i]){try{const im=await load(base+SCREENS[i]+".webp");texs[i]=texs[i]||tex(drawScreen(im))}catch(_){return false}}return true}
+  async function want(i){if(!texs[i]){try{const im=await load(base+SCREENS[i]+".webp");texs[i]=texs[i]||tex(drawScreen(im,res))}catch(_){return false}}return true}
   async function setTab(i){i=(i+SCREENS.length)%SCREENS.length;queue=i;if(opt.onTab)opt.onTab(i);
     if(!await want(i)||queue!==i)return;
     if(sw<1)uni.A.value=uni.B.value;if(i===tab&&sw>=1){front();return}
@@ -148,7 +150,7 @@ export async function mount(hero,opt={}){
 
   const ray=new Raycaster(),nd=new Vector2(),parts=[scr,bez,body,plat];
   function loc(e){const r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top}
-  function pick(e){loc(e);nd.set(mx/W*2-1,1-my/H*2);ray.setFromCamera(nd,cam);
+  function pick(e){loc(e);if(mx<0||my<0||mx>W||my>H)return null;nd.set(mx/W*2-1,1-my/H*2);ray.setFromCamera(nd,cam);
     let c=ray.intersectObjects(flo.concat(pop.filter(o=>o.life>0)).map(o=>o.m),false)[0];const p=ray.intersectObjects(parts,false)[0];
     if(c&&(!p||c.distance<p.distance))return {coin:flo.concat(pop).find(o=>o.m===c.object)};
     if(p)return {phone:p};
@@ -165,28 +167,30 @@ export async function mount(hero,opt={}){
     else if(tab===0&&x>.55&&y>.72&&y<.85)setTab([2,1,4][x<.69?0:x<.82?1:2]);
     else setTab(tab+1)}
 
-  let hit=null,id=null,sx=0,sy=0,qx=0,qy=0,t0=0,moved=0;
+  let hit=null,held=false,id=null,sx=0,sy=0,qx=0,qy=0,t0=0,moved=0;
   const touch=e=>e.pointerType==="touch";
-  hero.addEventListener("pointermove",e=>{
+  host.addEventListener("pointermove",e=>{
     if(drag){if(e.pointerId!==id)return;loc(e);const dx=e.clientX-qx,dy=e.clientY-qy;qx=e.clientX;qy=e.clientY;moved=Math.max(moved,Math.hypot(qx-sx,qy-sy));
       yaw+=dx*.0085;yv=yv*.6+dx*.0085/.016*.4;if(!touch(e))pit=clamp(pit+dy*.004,-.5,.5);return}
     if(touch(e))return;const h=pick(e);near=true;tx=clamp((mx/W-.5)*2,-1,1);ty=clamp((my/H-.5)*2,-1,1);
-    const tappable=h&&(h.coin||h.cat||h.phone.object===scr);hero.classList.toggle("tap3d",!!tappable);hero.classList.toggle("on3d",!!h&&!tappable)});
-  hero.addEventListener("pointerdown",e=>{if(e.button||id!==null)return;hit=pick(e);if(!hit)return;id=e.pointerId;sx=qx=e.clientX;sy=qy=e.clientY;moved=0;t0=performance.now();
-    if(hit.phone){drag=true;yv=0;pv=0;hero.classList.add("drag3d");try{cv.setPointerCapture(id)}catch(_){ }}
+    const tappable=h&&(h.coin||h.cat||h.phone.object===scr);host.classList.toggle("tap3d",!!tappable);host.classList.toggle("on3d",!!h&&!tappable)});
+  host.addEventListener("pointerdown",e=>{if(!cv.isConnected||e.button||id!==null)return;hit=pick(e);held=!!hit;if(!hit)return;id=e.pointerId;sx=qx=e.clientX;sy=qy=e.clientY;moved=0;t0=performance.now();
+    if(hit.phone){drag=true;yv=0;pv=0;host.classList.add("drag3d");try{cv.setPointerCapture(id)}catch(_){ }}
     if(!touch(e))e.preventDefault();go()});
-  function end(e){if(e.pointerId!==id)return;id=null;drag=false;hero.classList.remove("drag3d");
+  function end(e){if(e.pointerId!==id)return;id=null;drag=false;host.classList.remove("drag3d");
     moved=Math.max(moved,Math.hypot(e.clientX-sx,e.clientY-sy));
     if(e.type==="pointerup"&&moved<8&&performance.now()-t0<500){yv=0;tap(hit,e)}
     else if(hit.phone){yv=clamp(yv,-16,16);goal=Math.round((yaw+yv*.2)/PI)*PI}hit=null}
-  hero.addEventListener("pointerup",end);hero.addEventListener("pointercancel",end);
-  hero.addEventListener("pointerleave",()=>{near=false;tx=ty=0;hero.classList.remove("on3d","tap3d")});
+  host.addEventListener("pointerup",end);host.addEventListener("pointercancel",end);
+  host.addEventListener("pointerleave",()=>{near=false;tx=ty=0;host.classList.remove("on3d","tap3d")});
+  /* toque no iPhone, nas moedas ou no gatinho não abre o link do card */
+  host.addEventListener("click",e=>{if(e.detail&&held){e.preventDefault();e.stopPropagation()}},true);
   if("DeviceOrientationEvent" in window&&!DeviceOrientationEvent.requestPermission&&matchMedia("(hover:none)").matches)addEventListener("deviceorientation",e=>{if(e.gamma===null||drag||!vis)return;tx=clamp(e.gamma/28,-1,1);ty=clamp((e.beta-45)/35,-1,1)});
 
   new ResizeObserver(()=>{size();go()}).observe(hero);
   new IntersectionObserver(es=>{const x=es[es.length-1];vis=x.isIntersecting;if(x.intersectionRatio>.25)shown=true;go()},{threshold:[0,.26]}).observe(hero);
   document.addEventListener("visibilitychange",go);
-  cv.addEventListener("webglcontextlost",e=>{e.preventDefault();dead=true;cv.remove();hero.classList.remove("v3d","on3d","tap3d","drag3d");if(cat)cat.style.rotate="";if(deck)deck.style.translate="";if(opt.onLost)opt.onLost()});
+  cv.addEventListener("webglcontextlost",e=>{e.preventDefault();dead=true;cv.remove();held=false;hero.classList.remove("v3d");host.classList.remove("on3d","tap3d","drag3d");if(cat)cat.style.rotate="";if(deck)deck.style.translate="";if(opt.onLost)opt.onLost()});
   size();hero.appendChild(cv);draw();hero.classList.add("v3d");
   /* demais telas depois da primeira pintura */
   (window.requestIdleCallback||(f=>setTimeout(f,300)))(()=>SCREENS.forEach((_,i)=>want(i)));

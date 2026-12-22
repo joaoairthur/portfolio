@@ -2685,11 +2685,15 @@ section.ab3:not(.b3d) :is(.ab3-f,.ab3-h){display:none}
 @media(prefers-reduced-motion:reduce){.bdg-3d{animation:none}}
 /* ===== iPhone 3D do vexonommy (vexonommy/iphone.js); o hero em CSS fica de reserva ===== */
 .vx-3d{position:absolute;inset:0;width:100%;height:100%;z-index:3;display:block;touch-action:pan-y;animation:v6fade .5s both}
-#p-vexonommy .v3d .vx-iph{visibility:hidden}
-#p-vexonommy .v3d .vx-coins{display:none}
-#p-vexonommy .v3d .vx-cat{transform-origin:50% 100%}
+:is(#p-vexonommy,.vx-card) .v3d .vx-iph{visibility:hidden}
+:is(#p-vexonommy,.vx-card) .v3d .vx-coins{display:none}
+:is(#p-vexonommy,.vx-card) .v3d .vx-cat{transform-origin:50% 100%}
 #p-vexonommy .v3d{-webkit-tap-highlight-color:transparent}
 .tap3d,.tap3d *{cursor:pointer}
+/* card da Home: o link continua cobrindo o card, e só cede ao iPhone, às moedas e ao gatinho */
+.k3d .cg-o{touch-action:pan-y;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.k3d.on3d .cg-o{cursor:grab}.k3d.tap3d .cg-o{cursor:pointer}
+@media(hover:hover) and (pointer:fine){.k3d:is(.on3d,.tap3d,.drag3d) .cg-o:not(:focus-visible) span{opacity:0}}
 .vx-ctl{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px;margin-top:24px}
 .vx-tabs{display:flex;gap:4px;padding:4px;border-radius:99px;border:1px solid var(--line);background:var(--surface);max-width:100%;overflow-x:auto;scrollbar-width:none}
 .vx-tabs::-webkit-scrollbar{display:none}
@@ -2832,6 +2836,12 @@ section.ab3:not(.b3d) :is(.ab3-f,.ab3-h){display:none}
   var io=new IntersectionObserver(function(es){if(!es.some(function(e){return e.isIntersecting}))return;io.disconnect();
     import("./vexonommy/iphone.js").then(function(m){return m.mount(hero,{tab:cur,onTab:mark,onLost:function(){phone=null;fl.hidden=hint.hidden=true}})}).then(function(p){phone=window.iphone3d=p;fl.hidden=hint.hidden=false;if(p.state().tab!==cur)p.setTab(cur)}).catch(function(e){console.warn("iPhone 3D indisponível",e)});
   },{rootMargin:"600px 0px"});io.observe(hero);
+
+  /* o mesmo iPhone no card da Home */
+  var card=document.querySelector(".cg-home .vx-card"),ch=card&&card.querySelector(".vx-hero");if(!ch)return;
+  var ic=new IntersectionObserver(function(es){if(!es.some(function(e){return e.isIntersecting}))return;ic.disconnect();
+    import("./vexonommy/iphone.js").then(function(m){return m.mount(ch,{host:card,res:.75,onLost:function(){card.classList.remove("k3d")}})}).then(function(p){window.iphone3dCard=p;card.classList.add("k3d");card.querySelector(".cg-o").draggable=false}).catch(function(e){console.warn("iPhone 3D indisponível",e)});
+  },{rootMargin:"600px 0px"});ic.observe(ch);
 })();
 </script>
 </body></html>
