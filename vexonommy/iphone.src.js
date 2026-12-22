@@ -68,7 +68,7 @@ export async function mount(hero,opt={}){
       #include <colorspace_fragment>
       }`}));
   scr.position.z=PD/2+.9;ph.add(scr);
-  const glass=new Mesh(face(PW-9,PH-9,PR-5),new MeshPhysicalMaterial({color:0,roughness:.06,metalness:0,envMapIntensity:.22,specularIntensity:.5,transparent:true,blending:AdditiveBlending,depthWrite:false}));glass.position.z=PD/2+1.4;ph.add(glass);
+  const glass=new Mesh(face(PW-9,PH-9,PR-5),new MeshPhysicalMaterial({color:0,roughness:.06,metalness:0,envMapIntensity:.3,specularIntensity:.5,opacity:.3,transparent:true,blending:AdditiveBlending,depthWrite:false}));glass.position.z=PD/2+1.4;ph.add(glass);
 
   /* costas: placa de vidro, platô das câmeras e o ícone do app */
   const bk=new Group();bk.rotation.y=PI;bk.position.z=-PD/2;ph.add(bk);
