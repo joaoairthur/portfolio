@@ -2895,8 +2895,22 @@ section.dd,:root[data-theme="dark"] section.dd,section.alt,#faq{padding-block:cl
 .cg-home.hz .cg-c{flex:none;height:min(600px,calc(100vh - 270px));min-height:0!important}
 .cg-home.hz .cg-f{width:min(1120px,84vw)}
 .cg-home.hz .cg-h{width:min(560px,60vw)}
-.cg-home.hz .cg-h .cg-m{height:44%;margin-top:auto}
-.cg-home.hz .cg-h p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+/* o texto acompanha a altura do card e a imagem ocupa só o que sobra, sempre abaixo dele */
+.cg-home.hz .cg-c{container-type:size}
+.cg-home.hz .cg-t{flex:none;padding:clamp(20px,6.4cqh,40px) clamp(24px,6.4cqh,40px) 0}
+.cg-home.hz .cg-lg{margin-bottom:clamp(6px,2.6cqh,16px)}
+.cg-home.hz .cg-t .cg-seg{margin:0 0 clamp(2px,1cqh,8px)}
+.cg-home.hz .cg-t h3{margin:clamp(4px,1.6cqh,10px) 0 clamp(6px,1.8cqh,12px);font-size:clamp(1.3rem,5.9cqh,2.2rem);line-height:1.1}
+.cg-home.hz .cg-t>p{margin:0;font-size:clamp(.9rem,2.8cqh,1.05rem);line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.cg-home.hz .cg-f .cg-t>p{-webkit-line-clamp:5}
+.cg-home.hz .cg-s{margin-top:clamp(10px,4cqh,28px);padding-top:clamp(10px,3.4cqh,24px)}
+.cg-home.hz .cg-s dd{font-size:clamp(1.3rem,5.2cqh,2.1rem)}
+.cg-home.hz .cg-h .cg-m{flex:1 1 0;min-height:0;height:auto;margin-top:clamp(14px,4cqh,26px)}
+.cg-home.hz .cg-h .cg-d{top:0;bottom:-20px;height:auto;aspect-ratio:auto}
+.cg-home.hz .cg-h .cg-p{top:9%;bottom:-20px;height:auto;aspect-ratio:auto}
+.cg-home.hz .cg-f .cg-p{left:1%}
+@container (max-height:500px){.cg-home.hz .cg-t>p{-webkit-line-clamp:2}.cg-home.hz .cg-f .cg-t>p{-webkit-line-clamp:3}}
+@container (max-height:430px){.cg-home.hz .cg-f .cg-t>p{-webkit-line-clamp:2}.cg-home.hz .cg-s dt{font-size:.75rem;line-height:1.25}}
 .hz-bar{display:none}
 .cg-home.hz .hz-bar{display:block;width:min(180px,40vw);height:3px;border-radius:3px;margin:clamp(18px,3vh,32px) auto 0;background:var(--line);overflow:hidden}
 .hz-bar i{display:block;height:100%;border-radius:3px;background:var(--ink);transform-origin:0 50%;transform:scaleX(var(--p,0))}
@@ -3041,7 +3055,7 @@ section.dd,:root[data-theme="dark"] section.dd,section.alt,#faq{padding-block:cl
   $$("#p-vexonommy :is(.vx-sc,.vx-g3,.vx-g2,.vx-brand)").forEach(function(g){$$(":scope>*",g).forEach(function(f,i){add(f,g,enter(50+i*75),true)})});
   $$(".wl-r").forEach(function(r,i){add(r,wl,function(p){var m=r.scrollWidth-innerWidth;return [-m*clamp(i?.5+p*.42:.5-p*.42,0,1),0]})});
   add($(".endc .wrap"),$(".endc"),function(p){return [0,-clamp(p,0,1)*140]});
-  var inner=$$(".cg-c[data-i]",hz).map(function(c){return {c:c,d:$(".cg-d",c),p:$(".cg-p",c)}});
+  var inner=$$(".cg-c[data-i]",hz).map(function(c){return {c:c,d:$(".cg-d",c),p:$(".cg-p",c),f:c.classList.contains("cg-f")}});
   var hero=$(".band.hero"),stage=$(".hc-stage"),txt=[$(".hero-loc"),$(".hl .ph"),$(".hl .lead"),$(".band.hero .center>.row")];
   var raf=0,gx=0,first=true;
 
@@ -3059,7 +3073,7 @@ section.dd,:root[data-theme="dark"] section.dd,section.alt,#faq{padding-block:cl
       var g=clamp(-q.top,0,run);gx+=(g-gx)*(first?1:.2);if(Math.abs(g-gx)>.3)go=true;else gx=g;
       var pos=inner.map(function(n){return (n.c.offsetLeft+n.c.offsetWidth/2-gx-W/2)/W});
       todo.push(function(){trk.style.translate=-gx.toFixed(1)+"px 0";if(run)bar.style.setProperty("--p",(gx/run).toFixed(4));
-        inner.forEach(function(n,i){var p=clamp(pos[i],-1.2,1.2);n.d.style.translate=(p*70).toFixed(1)+"px 0";n.p.style.translate=(p*190).toFixed(1)+"px 0"})})}
+        inner.forEach(function(n,i){var p=clamp(pos[i],n.f?0:-1.2,1.2); /* no card largo, a imagem não desliza para cima do texto */n.d.style.translate=(p*70).toFixed(1)+"px 0";n.p.style.translate=(p*190).toFixed(1)+"px 0"})})}
     }else if(hz.offsetHeight){var sl=trk.scrollLeft;todo.push(function(){inner.forEach(function(n){var p=clamp((n.c.offsetLeft-sl-20)/W,-1,1);n.d.style.translate=(p*30).toFixed(1)+"px 0";n.p.style.translate=(p*80).toFixed(1)+"px 0"})})}
     if(hero.offsetHeight&&scrollY<hero.offsetHeight){
       var y=scrollY,sw=stage.offsetWidth,sr=stage.parentNode.getBoundingClientRect().top,p=clamp(1-(sr-90)/(h*.62),0,1),m=wide.matches,a=m?.9:.94,b=m?Math.min(1.18,(W-40)/sw):1;p=p*p*(3-2*p);
