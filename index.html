@@ -3059,4 +3059,143 @@ section.dd,:root[data-theme="dark"] section.dd,section.alt,#faq{padding-block:cl
   fit();ask();
 })();
 </script>
+<style id="dock-css">
+/* dock flutuante: páginas do portfólio e contatos. Na tela estreita vira um botão que abre a coluna */
+.dock,.dockm{--fd-bg:rgba(249,250,251,.82);--fd-item:#E5E7EB;--fd-icon:#4B4B50;--fd-edge:rgba(0,0,0,.08);--fd-tip-bg:#F3F4F6;--fd-tip-border:#E5E7EB;--fd-tip-text:#404040;--fd-ring:#737373;position:fixed;z-index:85;box-sizing:border-box;transition:opacity .25s,translate .35s var(--ease),visibility .25s}
+:root[data-theme="dark"] :is(.dock,.dockm){--fd-bg:rgba(23,23,23,.82);--fd-item:#2B2B2D;--fd-icon:#D4D4D4;--fd-edge:rgba(255,255,255,.12);--fd-tip-bg:#262626;--fd-tip-border:#3A3A3C;--fd-tip-text:#fff;--fd-ring:#A3A3A3}
+.dock :is(a,span),.dockm :is(a,button,span){box-sizing:border-box}
+.dock a,.dockm a,.dockm button{margin:0;padding:0;border:0;color:var(--fd-icon);text-decoration:none;-webkit-tap-highlight-color:transparent}
+.dock svg,.dockm svg{display:block;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.dock svg.b,.dockm svg.b{fill:currentColor;stroke:none;transform:scale(.88)}
+.dock :focus-visible,.dockm :focus-visible{outline:2px solid var(--fd-ring);outline-offset:3px}
+
+.dock{left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));translate:-50% 0;display:none;align-items:flex-end;gap:16px;width:max-content;height:64px;padding:0 16px 12px;border-radius:20px}
+/* o vidro fica numa camada própria, para o balão e o ícone grande saírem da barra */
+.dock::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--fd-bg);-webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6);box-shadow:0 0 0 1px var(--fd-edge),0 18px 40px -18px rgba(0,0,0,.4)}
+.dock a{position:relative;display:block;flex:none;width:var(--s,40px);height:var(--s,40px);border-radius:50%}
+.dock a::before{content:"";position:absolute;inset:-6px -8px -12px} /* sem vão morto entre os ícones */
+.dock-t{position:relative;display:flex;align-items:center;justify-content:center;width:100%;height:100%;border-radius:50%;background:var(--fd-item)}
+.dock-t svg{width:50%;height:50%}
+.dock a[aria-current]::after{content:"";position:absolute;left:50%;bottom:-7px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--fd-icon)}
+.dock-n{position:absolute;top:-32px;left:50%;width:max-content;padding:2px 8px;border:1px solid var(--fd-tip-border);border-radius:6px;background:var(--fd-tip-bg);color:var(--fd-tip-text);font:500 12px/16px var(--body);white-space:pre;pointer-events:none;opacity:0;transform:translate(-50%,10px);transition:opacity .18s,transform .3s var(--ease)}
+.dock a.on .dock-n,.dock a:focus-visible .dock-n{opacity:1;transform:translate(-50%,0)}
+.dock-s{flex:none;align-self:flex-end;width:1px;height:28px;margin:0 -2px 6px;background:var(--fd-edge)}
+.dock.off{opacity:0;visibility:hidden;translate:-50% 24px}
+
+.dockm{left:max(16px,env(safe-area-inset-left));bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+.dockm button{display:flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;background:var(--fd-bg);-webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6);box-shadow:0 0 0 1px var(--fd-edge),0 12px 28px -12px rgba(0,0,0,.4);cursor:pointer}
+.dockm button svg{width:22px;height:22px}
+.dockm button path:last-child{transform-origin:12px 15px;transition:transform .25s}
+.dockm button[aria-expanded="true"] path:last-child{transform:rotate(180deg)}
+.dockm-l{position:absolute;left:4px;bottom:calc(100% + 10px);display:flex;flex-direction:column;gap:8px;visibility:hidden;transition:visibility 0s .55s}
+.dockm-l a{position:relative;display:flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;border-radius:50%;background:var(--fd-item);box-shadow:0 0 0 1px var(--fd-edge),0 8px 20px -10px rgba(0,0,0,.4);opacity:0;transform:translateY(10px);transition:opacity .2s,transform .3s var(--ease);transition-delay:calc(var(--i)*40ms)}
+.dockm-l svg{width:19px;height:19px}
+.dockm-l a[aria-current]::after{content:"";position:absolute;top:50%;left:-9px;width:5px;height:5px;margin-top:-2.5px;border-radius:50%;background:var(--ink)}
+.dockm.open .dockm-l{visibility:visible;transition-delay:0s}
+.dockm.open .dockm-l a{opacity:1;transform:none;transition-delay:calc(var(--r)*40ms)}
+@media(max-height:560px){.dockm-l{flex-direction:row}}
+
+@media(min-width:768px){
+  .dock{display:flex}.dockm{display:none}
+  .wa{display:none} /* o WhatsApp está na dock */
+  .chap{bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+  body:has(.dock:hover) .chap,body:has(.dock :focus-visible) .chap{opacity:0} /* dá lugar ao balão */
+  footer{padding-bottom:104px!important}
+}
+@media(max-width:767px){footer{padding-bottom:96px!important}}
+@media(min-width:901px) and (min-height:820px){
+  .cg-home.hz>.wrap{padding-bottom:88px}
+  .cg-home.hz .cg-c{height:min(600px,calc(100vh - 340px))}
+}
+/* janela baixa: a chamada da abertura fica inteira acima da dock */
+@media(min-width:901px) and (max-height:820px){.band.hero h1.ph{font-size:min(6.5vw,9vh)!important}.band.hero{padding-top:96px!important}.band.hero .hero-loc{margin-bottom:0!important}.band.hero .lead{margin-top:14px!important;font-size:1.05rem!important}.band.hero .row{margin-top:18px!important}}
+body:has(.lgpd.on) :is(.dock,.dockm),body:has(.lb.on) :is(.dock,.dockm),html.dopen :is(.dock,.dockm){display:none}
+@media(prefers-reduced-motion:reduce){.dock,.dockm,.dockm *,.dock-n{transition:none!important}.dock-n,.dockm-l a{transform:none}.dock-n{transform:translateX(-50%)!important}}
+@media print{.dock,.dockm{display:none!important}}
+</style>
+<script id="dock-js">
+(function(){
+  var root=document.documentElement,reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function brand(sel){var s=document.querySelector(sel);return s?'<svg class="b" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'+s.innerHTML+"</svg>":""}
+  function ico(d){return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">'+d+"</svg>"}
+  var soc=".top .soc ",LI=document.querySelector(soc+'a[href*="linkedin"]'),MAIL=document.querySelector(soc+'a[href^="mailto"]'),WA=document.querySelector("a.wa");
+  /* nome em português, nome em inglês, link, ícone */
+  var L=[
+    ["Início","Home","#inicio",ico('<path d="M5 12H3l9-9 9 9h-2"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/><path d="M9 21v-6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v6"/>')],
+    ["Cases","Cases","#cases",ico('<rect x="4" y="4" width="6" height="6" rx="1.4"/><rect x="14" y="4" width="6" height="6" rx="1.4"/><rect x="4" y="14" width="6" height="6" rx="1.4"/><rect x="14" y="14" width="6" height="6" rx="1.4"/>')],
+    ["Experiência","Experience","#experiencia",ico('<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13a20 20 0 0 0 18 0"/><path d="M12 12v.01"/>')],
+    ["Competências","Skills","#competencias",ico('<path d="M12 4l-8 4 8 4 8-4-8-4"/><path d="M4 12l8 4 8-4"/><path d="M4 16l8 4 8-4"/>')],
+    ["Contato","Contact","#contato",ico('<path d="M8 9h8"/><path d="M8 13h6"/><path d="M18 4a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-5l-5 3v-3H6a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3z"/>')],
+    null,
+    ["LinkedIn","LinkedIn",LI.href,brand(soc+'a[href*="linkedin"] svg')],
+    ["WhatsApp","WhatsApp",WA.href,brand(soc+'a[href*="wa.me"] svg')],
+    ["E-mail","Email",MAIL.href,ico('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>')]
+  ];
+  /* div com role, e não nav: as regras antigas de "nav a" do site não valem aqui */
+  function make(c){var d=document.createElement("div");d.className=c;d.setAttribute("role","navigation");d.setAttribute("data-notr","");return d}
+  function link(l){var a=document.createElement("a");a.href=l[2];a._l=l;if(l[2].indexOf("http")===0){a.target="_blank";a.rel="noopener"}return a}
+  var dock=make("dock"),mob=make("dockm"),list=document.createElement("div"),btn=document.createElement("button"),tiles=[],all=[],n=L.length-1,k=0;
+  list.className="dockm-l";list.id="dockm-l";
+  L.forEach(function(l){
+    if(!l){var s=document.createElement("span");s.className="dock-s";dock.appendChild(s);return}
+    var a=link(l),b=link(l);
+    a.innerHTML='<span class="dock-n" aria-hidden="true"></span><span class="dock-t">'+l[3]+"</span>";
+    b.innerHTML=l[3];b.style.setProperty("--i",k);b.style.setProperty("--r",n-1-k++);
+    dock.appendChild(a);list.appendChild(b);tiles.push({el:a,s:40,v:0,to:40});all.push(a,b);
+  });
+  btn.type="button";btn.setAttribute("aria-controls","dockm-l");
+  btn.innerHTML=ico('<path d="M4 18V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2"/><path d="M4 9h16"/><path d="M10 16l2-2 2 2"/>');
+  mob.appendChild(list);mob.appendChild(btn);
+
+  function en(){return (root.lang||"").indexOf("en")===0}
+  function open(o){mob.classList.toggle("open",o);btn.setAttribute("aria-expanded",o?"true":"false");btn.setAttribute("aria-label",en()?(o?"Close shortcuts":"Open shortcuts"):(o?"Fechar atalhos":"Abrir atalhos"))}
+  function names(){
+    var i=en()?1:0;[dock,mob].forEach(function(d){d.setAttribute("aria-label",i?"Shortcuts":"Atalhos")});
+    all.forEach(function(a){a.setAttribute("aria-label",a._l[i]);var t=a.querySelector(".dock-n");if(t)t.textContent=a._l[i];if(a._l[0]==="WhatsApp")a.href=WA.dataset[i?"en":"pt"]||WA.href});
+    open(mob.classList.contains("open"));
+  }
+  function current(){
+    var h=location.hash||"#inicio";if(h==="#vexonommy")h="#cases";if(!L.some(function(l){return l&&l[2]===h}))h="#inicio";
+    all.forEach(function(a){if(a._l[2]===h)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  }
+  names();current();document.body.appendChild(dock);document.body.appendChild(mob);
+  new MutationObserver(names).observe(root,{attributes:true,attributeFilter:["lang"]});
+  addEventListener("hashchange",current);
+  /* clicar na página em que já está leva ao topo */
+  all.forEach(function(a){a.addEventListener("click",function(e){
+    open(false);if(a._l[2].charAt(0)==="#"&&a._l[2]===(location.hash||"#inicio")){e.preventDefault();scrollTo({top:0,behavior:reduce?"auto":"smooth"})}
+  })});
+
+  /* celular */
+  btn.addEventListener("click",function(){open(!mob.classList.contains("open"))});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&mob.classList.contains("open")){open(false);btn.focus()}});
+  document.addEventListener("pointerdown",function(e){if(!mob.contains(e.target))open(false)});
+
+  /* mola: massa .1, rigidez 150, amortecimento 12; de 40 a 80 px, com alcance de 150 px */
+  var mx=Infinity,raf=0,last=0;
+  function frame(t){
+    var dt=Math.min(.12,(t-last)/1000||.016),m=Math.ceil(dt/.004),still=true;last=t;
+    tiles.forEach(function(o){var r=o.el.getBoundingClientRect(),d=Math.abs(mx-r.left-r.width/2);o.to=d<150?80-40*d/150:40});
+    tiles.forEach(function(o){
+      for(var i=0,h=dt/m;i<m;i++){o.v+=((o.to-o.s)*150-o.v*12)/.1*h;o.s+=o.v*h}
+      if(Math.abs(o.to-o.s)<.05&&Math.abs(o.v)<.5){o.s=o.to;o.v=0}else still=false;
+      o.el.style.setProperty("--s",o.s.toFixed(2)+"px");
+    });
+    raf=still?0:requestAnimationFrame(frame);
+  }
+  function wake(){if(!raf&&!reduce){last=performance.now();raf=requestAnimationFrame(frame)}}
+  dock.addEventListener("pointermove",function(e){if(e.pointerType!=="touch"){mx=e.clientX;wake()}});
+  dock.addEventListener("pointerleave",function(){mx=Infinity;wake()});
+  tiles.forEach(function(o){
+    o.el.addEventListener("pointerenter",function(e){if(e.pointerType!=="touch")o.el.classList.add("on")});
+    o.el.addEventListener("pointerleave",function(){o.el.classList.remove("on")});
+  });
+
+  /* em janela baixa, a dock sai enquanto a galeria lateral está presa na tela, para não cobrir os cases */
+  var hz=document.querySelector(".cg-home"),ask=0;
+  function room(){ask=0;var r=hz.getBoundingClientRect();dock.classList.toggle("off",innerHeight<820&&hz.classList.contains("hz")&&r.height>0&&r.top<innerHeight*.4&&r.bottom>innerHeight*.8&&!dock.contains(document.activeElement))}
+  function later(){if(!ask)ask=requestAnimationFrame(room)}
+  addEventListener("scroll",later,{passive:true});addEventListener("resize",later);addEventListener("hashchange",later);room();
+})();
+</script>
 </body></html>
