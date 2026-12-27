@@ -32,7 +32,7 @@ function drawPhoto(img){const S=3,[c,g]=canvas(CW*S,CH*S),W=c.width,H=c.height;
   g.fillStyle=l;g.fillRect(0,0,W,H);return c}
 function drawInk(){const S=3,[c,g]=canvas(CW*S,CH*S),W=c.width,H=c.height;
   mark(g,24*S,44*S,38*S,"#fff");g.textAlign="center";g.fillStyle="#fff";g.font="700 "+25*S+"px "+FONT;g.fillText("João Arthur",W/2,H-54*S);
-  g.fillStyle="rgba(255,255,255,.8)";g.font="500 "+11*S+"px "+FONT;track(g,"PRODUCT DESIGNER · UI/UX LEAD",W/2,H-31*S,1.5*S);return c}
+  g.fillStyle="rgba(255,255,255,.8)";g.font="500 "+11*S+"px "+FONT;track(g,"PRODUCT DESIGNER",W/2,H-31*S,1.5*S);return c}
 function drawBack(){const S=3,[c,g]=canvas(CW*S,CH*S),W=c.width,H=c.height,E=en();
   g.fillStyle="#0c0c0e";g.fillRect(0,0,W,H);g.strokeStyle="rgba(255,255,255,.07)";g.lineWidth=S;
   for(let i=1;i<9;i++){const x=i*W/8;g.beginPath();g.moveTo(x,0);g.lineTo(x,H);g.stroke()}
